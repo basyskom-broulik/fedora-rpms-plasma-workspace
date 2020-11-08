@@ -1,0 +1,25 @@
+diff -ruN plasma-workspace-5.19.5-vanilla/startkde/startplasma.cpp plasma-workspace-5.19.5/startkde/startplasma.cpp
+--- plasma-workspace-5.19.5-vanilla/startkde/startplasma.cpp	2020-11-08 20:56:05.927930891 -0700
++++ plasma-workspace-5.19.5/startkde/startplasma.cpp	2020-11-08 20:57:34.923403393 -0700
+@@ -417,13 +417,20 @@
+         }
+     });
+ 
++    QTimer kwinExitChecer;
++    QObject::connect(&kwinExitChecer, &QTimer::timeout, [&]() {
++        if (!QDBusConnection::sessionBus().interface()->isServiceRegistered(QStringLiteral("org.kde.KWin"))) {
++            e.quit();
++        }
++    });
++
+     QObject::connect(&serviceWatcher, &QDBusServiceWatcher::serviceUnregistered, [&]() {
+         const QStringList watchedServices = serviceWatcher.watchedServices();
+         bool plasmaSessionRunning = std::any_of(watchedServices.constBegin(), watchedServices.constEnd(), [](const QString &service) {
+             return QDBusConnection::sessionBus().interface()->isServiceRegistered(service);
+         });
+         if (!plasmaSessionRunning) {
+-            e.quit();
++            kwinExitChecer.start(1000);
+         }
+     });
+ 

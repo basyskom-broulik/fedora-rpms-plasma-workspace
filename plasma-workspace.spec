@@ -12,7 +12,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.19.5
-Release: 4%{?dist}
+Release: 5%{?dist}
 
 License: GPLv2+
 URL:     https://cgit.kde.org/%{name}.git
@@ -51,6 +51,7 @@ Patch101:       plasma-workspace-5.3.0-set-fedora-default-look-and-feel.patch
 Patch105:       plasma-workspace-5.7.3-folderview_layout.patch
 # workaround https://bugzilla.redhat.com/show_bug.cgi?id=1754395
 Patch106:	plasma-workspace-5.18.4.1-filter-environment-v2.patch
+Patch107:	plasma-workspace-5.19.5-wait-for-kwin-exit.patch
 
 ## upstreamable Patches
 
@@ -408,6 +409,7 @@ sed -i -e "s|@DEFAULT_LOOKANDFEEL@|%{?default_lookandfeel}%{!?default_lookandfee
 #%patch102 -p1 -b .startkde
 %patch105 -p1
 %patch106 -p1 -b .bz1754395
+%patch107 -p1
 
 %if 0%{?fedora}
 cp -a lookandfeel lookandfeel-fedora
@@ -646,6 +648,9 @@ desktop-file-validate %{buildroot}%{_kf5_datadir}/applications/org.kde.{klipper,
 
 
 %changelog
+* Wed Nov 06 2020 Sheng Mao <shngmao@gmail.com> - 5.19.5-5
+- On exit, check KWin's exit every second.
+
 * Wed Oct 07 2020 Rex Dieter <rdieter@fedoraproject.org> - 5.19.5-4
 - backport "Fix login button size" upstream fix
 
