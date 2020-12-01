@@ -16,7 +16,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.20.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: GPLv2+
 URL:     https://cgit.kde.org/%{name}.git
@@ -57,6 +57,8 @@ Patch105:       plasma-workspace-5.7.3-folderview_layout.patch
 Patch106:	plasma-workspace-5.18.4.1-filter-environment-v2.patch
 
 ## upstreamable Patches
+# Fix for https://bugs.kde.org/show_bug.cgi?id=408606
+Patch107:   plasma-workspace-5.20.4-fix-empty-font-preview-on-nvidia.patch
 
 ## upstream Patches lookaside cache
 
@@ -418,6 +420,7 @@ sed -i -e "s|@DEFAULT_LOOKANDFEEL@|%{?default_lookandfeel}%{!?default_lookandfee
 #%patch102 -p1 -b .startkde
 %patch105 -p1
 %patch106 -p1 -b .bz1754395
+%patch107 -p1 -b .kde408606
 
 %if 0%{?fedora}
 cp -a lookandfeel lookandfeel-fedora
@@ -705,6 +708,9 @@ desktop-file-validate %{buildroot}%{_kf5_datadir}/applications/org.kde.{klipper,
 
 
 %changelog
+* Tue Dec  1 22:22:32 MSK 2020 Yaroslav Sidlovsky <zawertun@gmail.com> - 5.20.4-2
+- fix for empty font preview on NVidia cards (kde#408606)
+
 * Tue Dec  1 09:43:00 CET 2020 Jan Grulich <jgrulich@redhat.com> - 5.20.4-1
 - 5.20.4
 

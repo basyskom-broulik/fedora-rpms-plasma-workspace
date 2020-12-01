@@ -1,0 +1,33 @@
+From 44b4e23d164d03832cf6b6a25c4b38d63bb6d7fb Mon Sep 17 00:00:00 2001
+From: Yaroslav Sidlovsky <zawertun@gmail.com>
+Date: Tue, 10 Nov 2020 12:27:31 +0300
+Subject: [PATCH] Fix pixel format RGB32 is some cases (NVidia proprietary
+ driver)
+
+BUG: 408606
+---
+ kcms/kfontinst/lib/FcEngine.cpp | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/kcms/kfontinst/lib/FcEngine.cpp b/kcms/kfontinst/lib/FcEngine.cpp
+index 36ecf65c5..74b73cbff 100644
+--- a/kcms/kfontinst/lib/FcEngine.cpp
++++ b/kcms/kfontinst/lib/FcEngine.cpp
+@@ -576,6 +576,14 @@ QImage CFcEngine::Xft::toImage(int w, int h) const
+     if (!xImage) {
+         return QImage();
+     }
++    if (xImage->depth == 24) {
++        // the RGB32 format requires data format 0xffRRGGBB, ensure that this fourth byte really is 0xff
++        // (i.e. when using NVidia proprietary driver)
++        auto lData = reinterpret_cast<quint32 *>(xImage->data);
++        for (size_t iIter = 0; iIter < xImage->width * xImage->height; iIter++) {
++            lData[iIter] |= 0xff000000;
++        }
++    }
+     return QImage(xImage->data, xImage->width, xImage->height, xImage->stride, imageFormat, &cleanupXImage, xImage);
+ }
+     
+-- 
+GitLab
+
