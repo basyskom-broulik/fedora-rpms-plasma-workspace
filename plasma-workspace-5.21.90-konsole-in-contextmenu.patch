@@ -2,7 +2,7 @@ diff --git a/containmentactions/contextmenu/menu.cpp b/containmentactions/contex
 index 3271140..28409ff 100644
 --- a/containmentactions/contextmenu/menu.cpp
 +++ b/containmentactions/contextmenu/menu.cpp
-@@ -28,6 +28,7 @@
+@@ -15,6 +15,7 @@
  #include <KAuthorized>
  #include <KGlobalAccel>
  #include <KLocalizedString>
@@ -10,7 +10,7 @@ index 3271140..28409ff 100644
  #include <QDebug>
  #include <QIcon>
  
-@@ -41,6 +42,7 @@
+@@ -28,6 +29,7 @@
  ContextMenu::ContextMenu(QObject *parent, const QVariantList &args)
      : Plasma::ContainmentActions(parent, args)
      , m_runCommandAction(nullptr)
@@ -18,16 +18,15 @@ index 3271140..28409ff 100644
      , m_lockScreenAction(nullptr)
      , m_logoutAction(nullptr)
      , m_separator1(nullptr)
-@@ -71,7 +73,7 @@ void ContextMenu::restore(const KConfigGroup &config)
-     } else {
-         actions.insert(QStringLiteral("configure shortcuts"), false);
-         m_actionOrder << QStringLiteral("configure") << QStringLiteral("run associated application") << QStringLiteral("configure shortcuts")
--                      << QStringLiteral("_sep1") << QStringLiteral("_context") << QStringLiteral("_run_command") << QStringLiteral("add widgets")
-+                      << QStringLiteral("_sep1") << QStringLiteral("_context") << QStringLiteral("_run_konsole") << QStringLiteral("_run_command") << QStringLiteral("add widgets")
-                       << QStringLiteral("_add panel") << QStringLiteral("manage activities") << QStringLiteral("remove") << QStringLiteral("edit mode")
-                       << QStringLiteral("_sep2") << QStringLiteral("_lock_screen") << QStringLiteral("_logout") << QStringLiteral("_sep3")
-                       << QStringLiteral("_wallpaper");
-@@ -95,6 +97,10 @@ void ContextMenu::restore(const KConfigGroup &config)
+@@ -65,6 +67,7 @@ void ContextMenu::restore(const KConfigGroup &config)
+                       << QStringLiteral("configure shortcuts")
+                       << QStringLiteral("_sep1")
+                       << QStringLiteral("_context")
++                      << QStringLiteral("_run_konsole")
+                       << QStringLiteral("_run_command")
+                       << QStringLiteral("add widgets")
+                       << QStringLiteral("_add panel")
+@@ -97,6 +100,10 @@ void ContextMenu::restore(const KConfigGroup &config)
          m_runCommandAction->setShortcut(KGlobalAccel::self()->globalShortcut(QStringLiteral("krunner.desktop"), QStringLiteral("_launch")).value(0));
          connect(m_runCommandAction, &QAction::triggered, this, &ContextMenu::runCommand);
  
@@ -38,7 +37,7 @@ index 3271140..28409ff 100644
          m_lockScreenAction = new QAction(i18nc("plasma_containmentactions_contextmenu", "Lock Screen"), this);
          m_lockScreenAction->setIcon(QIcon::fromTheme(QStringLiteral("system-lock-screen")));
          m_lockScreenAction->setShortcut(KGlobalAccel::self()->globalShortcut(QStringLiteral("ksmserver"), QStringLiteral("Lock Session")).value(0));
-@@ -173,6 +179,8 @@ QAction *ContextMenu::action(const QString &name)
+@@ -175,6 +182,8 @@ QAction *ContextMenu::action(const QString &name)
          if (KAuthorized::authorizeAction(QStringLiteral("run_command")) && KAuthorized::authorize(QStringLiteral("run_command"))) {
              return m_runCommandAction;
          }
@@ -47,7 +46,7 @@ index 3271140..28409ff 100644
      } else if (name == QLatin1String("_lock_screen")) {
          if (KAuthorized::authorizeAction(QStringLiteral("lock_screen"))) {
              return m_lockScreenAction;
-@@ -196,6 +204,11 @@ QAction *ContextMenu::action(const QString &name)
+@@ -198,6 +207,11 @@ QAction *ContextMenu::action(const QString &name)
      return nullptr;
  }
  
@@ -63,7 +62,7 @@ diff --git a/containmentactions/contextmenu/menu.h b/containmentactions/contextm
 index 3cc3d32..6c5aa21 100644
 --- a/containmentactions/contextmenu/menu.h
 +++ b/containmentactions/contextmenu/menu.h
-@@ -43,10 +43,12 @@ public:
+@@ -29,10 +29,12 @@ public:
  
  public Q_SLOTS:
      void runCommand();
