@@ -27,7 +27,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.24.4
+Version: 5.24.5
 Release: 1%{?dist}.1
 
 License: GPLv2+
@@ -802,11 +802,14 @@ fi
 
 
 %changelog
-* Mon May 09 2022 Troy Dawson <tdawson@redhat.com> - 5.24.3-3.1
+* Thu Jun 16 2022 Troy Dawson <tdawson@redhat.com> - 5.24.5-1.1
 - Enable selinuxuser_execmod (#2058657)
 
-* Tue Mar 22 2022 Jan Grulich <jgrulich@redhat.com> - 5.24.3-3
-- Rebuild (qt5)
+* Tue May 03 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.24.5-1
+- 5.24.5
+
+* Thu Mar 31 2022 Justin Zobel <justin@1707.io> - 5.24.4-1
+- Update to 5.24.4
 
 * Mon Mar 14 2022 Neal Gompa <ngompa@fedoraproject.org> - 5.24.3-2
 - Do not use the SDDM Wayland greeter by default for F36
