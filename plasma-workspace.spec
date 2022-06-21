@@ -27,8 +27,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.25.0
-Release: 2%{?dist}
+Version: 5.25.1
+Release: 1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -767,6 +767,9 @@ fi
 
 
 %changelog
+* Tue Jun 21 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.1-1
+- 5.25.1
+
 * Tue Jun 14 2022 Neal Gompa <ngompa@fedoraproject.org> - 5.25.0-2
 - Remove broken mechanism for setting default look and feel
 - Always ship Fedora look and feel theme
