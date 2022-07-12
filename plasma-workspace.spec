@@ -27,7 +27,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.25.3
+Version: 5.25.3.1
 Release: 1%{?dist}
 
 License: GPLv2+
@@ -182,7 +182,11 @@ BuildRequires:  qt5-qtbase-static
 
 BuildRequires:  kuserfeedback-devel
 BuildRequires:  plasma-wayland-protocols-devel
-BuildRequires:  plasma-breeze-devel >= %{version}
+# Commented out and hardcoded on the next line exclusively due to a re-spin
+# with an extra .1 in the version
+# Revert when possible (possibly on the next plasma-workspace release)
+#BuildRequires:  plasma-breeze-devel >= %{version}
+BuildRequires:  plasma-breeze-devel >= 5.25.3
 
 BuildRequires:  chrpath
 BuildRequires:  desktop-file-utils
@@ -767,6 +771,9 @@ fi
 
 
 %changelog
+* Tue Jul 12 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.3.1-1
+- 5.25.3.1
+
 * Tue Jul 12 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.3-1
 - 5.25.3
 
