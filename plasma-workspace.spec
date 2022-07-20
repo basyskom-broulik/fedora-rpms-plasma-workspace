@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.25.3.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -63,6 +63,8 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream Patches (master branch)
+# https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/1879
+Patch50:        disable-toplevel-fixed-positions-on-wayland.patch
 
 ## upstreamable Patches
 
@@ -771,6 +773,9 @@ fi
 
 
 %changelog
+* Wed Jul 20 2022 Jan Grulich <jgrulich@redhat.com> - 5.25.3.1-3
+- Disable toplevel fixed positions on Wayland
+
 * Thu Jul 14 2022 Jan Grulich <jgrulich@redhat.com> - 5.25.3.1-2
 - Rebuild (qt5)
 
