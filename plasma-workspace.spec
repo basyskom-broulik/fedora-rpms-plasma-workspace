@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.25.3.1
-Release: 1%{?dist}
+Release: 5%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -63,6 +63,11 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream Patches (master branch)
+# https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/1879
+Patch50:        disable-toplevel-fixed-positions-on-wayland.patch
+# Fix for 457019: Can't remove manually added wallpaper
+# (https://bugs.kde.org/show_bug.cgi?id=457019)
+Patch60:        plasma-workspace-5.25.3.1-fix-unable-to-remove-manually-added-wallpaper.patch 
 
 ## upstreamable Patches
 
@@ -118,7 +123,7 @@ BuildRequires:  kf5-prison-devel
 
 BuildRequires:  qt5-qtbase-devel >= 5.15
 BuildRequires:  qt5-qtbase-private-devel
-%{?_qt5:Requires: %{_qt5}%{?_isa} = %{_qt5_version}}
+
 BuildRequires:  qt5-qtx11extras-devel
 BuildRequires:  qt5-qtscript-devel
 BuildRequires:  qt5-qtdeclarative-devel
@@ -771,6 +776,18 @@ fi
 
 
 %changelog
+* Sun Jul 24 2022 Yaroslav Sidlovsky <zawertun@gmail.com> - 5.25.3.1-5
+- Added patch to fix #457019
+
+* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 5.25.3.1-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
+* Wed Jul 20 2022 Jan Grulich <jgrulich@redhat.com> - 5.25.3.1-3
+- Disable toplevel fixed positions on Wayland
+
+* Thu Jul 14 2022 Jan Grulich <jgrulich@redhat.com> - 5.25.3.1-2
+- Rebuild (qt5)
+
 * Tue Jul 12 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.3.1-1
 - 5.25.3.1
 
