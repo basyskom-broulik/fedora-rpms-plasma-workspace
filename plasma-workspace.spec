@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.25.3.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -63,6 +63,9 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream Patches (master branch)
+# Fix for 457019: Can't remove manually added wallpaper
+# (https://bugs.kde.org/show_bug.cgi?id=457019)
+Patch95:        plasma-workspace-5.25.3.1-fix-unable-to-remove-manually-added-wallpaper.patch
 
 ## upstreamable Patches
 
@@ -771,6 +774,9 @@ fi
 
 
 %changelog
+* Sun Jul 24 2022 Yaroslav Sidlovsky <zawertun@gmail.com> - 5.25.3.1-2
+- Added patch to fix #457019
+
 * Tue Jul 12 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.3.1-1
 - 5.25.3.1
 
