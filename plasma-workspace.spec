@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.25.3.1
-Release: 4%{?dist}
+Release: 5%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -65,6 +65,9 @@ Source41:       spice-vdagent.conf
 ## upstream Patches (master branch)
 # https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/1879
 Patch50:        disable-toplevel-fixed-positions-on-wayland.patch
+# Fix for 457019: Can't remove manually added wallpaper
+# (https://bugs.kde.org/show_bug.cgi?id=457019)
+Patch60:        plasma-workspace-5.25.3.1-fix-unable-to-remove-manually-added-wallpaper.patch 
 
 ## upstreamable Patches
 
@@ -773,6 +776,9 @@ fi
 
 
 %changelog
+* Sun Jul 24 2022 Yaroslav Sidlovsky <zawertun@gmail.com> - 5.25.3.1-5
+- Added patch to fix #457019
+
 * Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 5.25.3.1-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
