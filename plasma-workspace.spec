@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.25.3.1
-Release: 6%{?dist}
+Release: 7%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -120,6 +120,7 @@ BuildRequires:  libqalculate-devel
 %global kf5_pim 1
 BuildRequires:  kf5-kholidays-devel
 BuildRequires:  kf5-prison-devel
+BuildRequires:  libicu-devel
 
 BuildRequires:  qt5-qtbase-devel >= 5.15
 BuildRequires:  qt5-qtbase-private-devel
@@ -776,6 +777,10 @@ fi
 
 
 %changelog
+* Wed Jul 27 2022 Troy Dawson <tdawson@redhat.com> - 5.25.3.1-7
+- Add BuildRequires libicu-devel - enables this code
+  https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/1725
+
 * Mon Jul 25 2022 Jan Grulich <jgrulich@redhat.com> - 5.25.3.1-6
 - Rebuild (qt5)
 
