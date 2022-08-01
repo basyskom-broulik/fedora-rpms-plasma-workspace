@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.25.3.1
-Release: 7%{?dist}
+Release: 8%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -777,6 +777,9 @@ fi
 
 
 %changelog
+* Mon Aug 01 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 5.25.3.1-8
+- Rebuilt for ICU 71.1
+
 * Wed Jul 27 2022 Troy Dawson <tdawson@redhat.com> - 5.25.3.1-7
 - Add BuildRequires libicu-devel - enables this code
   https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/1725
