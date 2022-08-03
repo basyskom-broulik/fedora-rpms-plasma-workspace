@@ -27,8 +27,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.25.3.1
-Release: 8%{?dist}
+Version: 5.25.4
+Release: 1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -777,6 +777,9 @@ fi
 
 
 %changelog
+* Wed Aug 03 2022 Justin Zobel <justin@1707.io> - 5.25.4-1
+- Update to 5.25.4
+
 * Mon Aug 01 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 5.25.3.1-8
 - Rebuilt for ICU 71.1
 
