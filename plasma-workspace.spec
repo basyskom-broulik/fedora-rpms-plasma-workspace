@@ -63,9 +63,6 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream Patches (master branch)
-# Fix for 457019: Can't remove manually added wallpaper
-# (https://bugs.kde.org/show_bug.cgi?id=457019)
-Patch60:        plasma-workspace-5.25.3.1-fix-unable-to-remove-manually-added-wallpaper.patch 
 
 ## upstreamable Patches
 
