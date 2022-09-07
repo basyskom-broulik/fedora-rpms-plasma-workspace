@@ -27,8 +27,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.25.4
-Release: 2%{?dist}
+Version: 5.25.5
+Release: 1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -772,6 +772,9 @@ fi
 
 
 %changelog
+* Wed Sep 07 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.5-1
+- 5.25.5
+
 * Fri Aug 26 2022 Adam Williamson <awilliam@redhat.com> - 5.25.4-2
 - Disable sddm-on-wayland for F37 (#2110801)
 
