@@ -2,7 +2,7 @@
 # repo or arch where there's no package that would provide plasmashell
 #global bootstrap 1
 
-%global kf5_version_min 5.91.0
+%global kf5_version_min 5.98.0
 
 # Control wayland by default
 %if (0%{?rhel} && 0%{?rhel} < 9)
@@ -27,7 +27,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.25.5
+Version: 5.25.90
 Release: 1%{?dist}
 
 License: GPLv2+
@@ -67,7 +67,6 @@ Source41:       spice-vdagent.conf
 ## upstreamable Patches
 
 ## downstream Patches
-Patch100:       plasma-workspace-konsole-in-contextmenu.patch
 # default to folderview (instead of desktop) containment, see also
 # https://mail.kde.org/pipermail/distributions/2016-July/000133.html
 # and example,
@@ -126,6 +125,7 @@ BuildRequires:  qt5-qtdeclarative-devel
 BuildRequires:  qt5-qtsvg-devel
 BuildRequires:  qt5-qtwayland-devel
 BuildRequires:  phonon-qt5-devel
+BuildRequires:  polkit-qt5-1-devel
 
 BuildRequires:  kf5-rpm-macros >= %{kf5_version_min}
 BuildRequires:  systemd-rpm-macros
@@ -144,7 +144,6 @@ BuildRequires:  kf5-kguiaddons-devel >= %{kf5_version_min}
 BuildRequires:  kf5-kidletime-devel >= %{kf5_version_min}
 BuildRequires:  kf5-kinit-devel >= %{kf5_version_min}
 BuildRequires:  kf5-kitemmodels-devel >= %{kf5_version_min}
-# konsole patch
 BuildRequires:  kf5-kio-devel >= %{kf5_version_min}
 BuildRequires:  kf5-kjsembed-devel >= %{kf5_version_min}
 BuildRequires:  kf5-knewstuff-devel >= %{kf5_version_min}
@@ -467,7 +466,7 @@ BuildArch: noarch
 # Populate initial lookandfeel package
 cp -a lookandfeel lookandfeel.fedora
 # Overwrite settings to configure twilight mode
-cp -a lookandfeel.twilight/* lookandfeel.fedora
+cp -a lookandfeel/org.kde.breezetwilight/* lookandfeel.fedora
 install -m 0644 %{SOURCE15} lookandfeel.fedora/metadata.desktop
 cat >> CMakeLists.txt <<EOL
 plasma_install_package(lookandfeel.fedora org.fedoraproject.fedora.desktop look-and-feel lookandfeel)
@@ -496,7 +495,7 @@ ln -s startplasma-x11 %{buildroot}%{_kf5_bindir}/startkde
 # remove/replace items to be customized
 ln -sf \
   %{_datadir}/backgrounds/default.png \
-  %{buildroot}%{_datadir}/plasma/look-and-feel/org.fedoraproject.fedora.desktop/contents/components/artwork/background.png
+  %{buildroot}%{_datadir}/plasma/look-and-feel/org.fedoraproject.fedora.desktop/org.kde.breeze/contents/components/artwork/background.png
 
 # make fedora-breeze sddm theme variant.
 cp -alf %{buildroot}%{_datadir}/sddm/themes/breeze/ \
@@ -566,6 +565,7 @@ fi
 %{_kf5_bindir}/plasma_session
 %{_kf5_bindir}/plasma-apply-*
 %{_kf5_bindir}/plasma-interactiveconsole
+%{_kf5_bindir}/plasma-localegen-helper
 %{_kf5_bindir}/plasma-shutdown
 %{_kf5_bindir}/plasma_waitforname
 %{_kf5_bindir}/systemmonitor
@@ -582,8 +582,8 @@ fi
 %{_libexecdir}/kfontprint
 %{_libexecdir}/plasma-changeicons
 %{_libexecdir}/plasma-dbus-run-session-if-needed
-%{_kf5_datadir}/ksplash/
 %{_kf5_datadir}/plasma/avatars/
+%{_kf5_datadir}/plasma/nightcolor/
 %{_kf5_datadir}/plasma/plasmoids/
 %{_kf5_datadir}/plasma/services/
 %{_kf5_datadir}/plasma/wallpapers/
@@ -602,7 +602,9 @@ fi
 %{_datadir}/desktop-directories/*.directory
 %{_datadir}/dbus-1/services/*.service
 %{_datadir}/dbus-1/system-services/org.kde.fontinst.service
+%{_datadir}/dbus-1/system-services/org.kde.localegenhelper.service
 %{_datadir}/dbus-1/system.d/org.kde.fontinst.conf
+%{_datadir}/dbus-1/system.d/org.kde.localegenhelper.conf
 %{_datadir}/knsrcfiles/*.knsrc
 %{_datadir}/kfontinst/icons/hicolor/*/actions/*font*.png
 %{_datadir}/konqsidebartng/virtual_folders/services/fonts.desktop
@@ -610,7 +612,7 @@ fi
 %{_datadir}/kxmlgui5/kfontview/kfontviewpart.rc
 %{_datadir}/kxmlgui5/kfontview/kfontviewui.rc
 %{_kf5_datadir}/kservices5/ServiceMenus/installfont.desktop
-%{_kf5_datadir}/kservices5/ServiceMenus/setaswallpaper.desktop
+%{_kf5_datadir}/kio/servicemenus/setaswallpaper.desktop
 %{_kf5_datadir}/kservices5/*.desktop
 %{_kf5_datadir}/kservicetypes5/*.desktop
 %{_kf5_datadir}/knotifications5/*.notifyrc
@@ -632,7 +634,6 @@ fi
 %{_kf5_datadir}/qlogging-categories5/*.categories
 %{_sysconfdir}/xdg/plasmanotifyrc
 %{_kf5_datadir}/kpackage/kcms/kcm_autostart/
-%{_kf5_datadir}/kpackage/kcms/kcm_translations/
 %{_kf5_datadir}/kpackage/kcms/kcm_colors/
 %{_kf5_datadir}/kpackage/kcms/kcm_cursortheme/
 %{_kf5_datadir}/kpackage/kcms/kcm_desktoptheme/
@@ -641,11 +642,12 @@ fi
 %{_kf5_datadir}/kpackage/kcms/kcm_lookandfeel/
 %{_kf5_datadir}/kpackage/kcms/kcm_nightcolor/
 %{_kf5_datadir}/kpackage/kcms/kcm_notifications/
+%{_kf5_datadir}/kpackage/kcms/kcm_regionandlang/
 %{_kf5_datadir}/kpackage/kcms/kcm_style/
 %{_kf5_datadir}/kpackage/kcms/kcm_users/
 %{_kf5_datadir}/kpackage/kcms/kcm_icons/
-%{_kf5_datadir}/kpackage/kcms/kcm_formats/
 %{_kf5_datadir}/polkit-1/actions/org.kde.fontinst.policy
+%{_kf5_datadir}/polkit-1/actions/org.kde.localegenhelper.policy
 %{_userunitdir}/*.service
 %{_userunitdir}/plasma-core.target
 %dir %{_userunitdir}/plasma-core.target.d/
@@ -772,6 +774,9 @@ fi
 
 
 %changelog
+* Sat Sep 17 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.90-1
+- 5.25.90
+
 * Wed Sep 07 2022 Marc Deop <marcdeop@fedoraproject.org> - 5.25.5-1
 - 5.25.5
 
