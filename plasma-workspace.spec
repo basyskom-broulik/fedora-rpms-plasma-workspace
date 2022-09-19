@@ -464,12 +464,12 @@ BuildArch: noarch
 %autosetup -a 20 -p1
 
 # Populate initial lookandfeel package
-cp -a lookandfeel lookandfeel.fedora
+cp -a lookandfeel/org.kde.breeze lookandfeel/org.fedoraproject.fedora
 # Overwrite settings to configure twilight mode
-cp -a lookandfeel/org.kde.breezetwilight/* lookandfeel.fedora
-install -m 0644 %{SOURCE15} lookandfeel.fedora/metadata.desktop
-cat >> CMakeLists.txt <<EOL
-plasma_install_package(lookandfeel.fedora org.fedoraproject.fedora.desktop look-and-feel lookandfeel)
+cp -a lookandfeel/org.kde.breezetwilight/* lookandfeel/org.fedoraproject.fedora
+install -m 0644 %{SOURCE15} lookandfeel/org.fedoraproject.fedora/metadata.desktop
+cat >> lookandfeel/CMakeLists.txt <<EOL
+plasma_install_package(org.fedoraproject.fedora org.fedoraproject.fedora.desktop look-and-feel lookandfeel)
 EOL
 
 
@@ -495,7 +495,7 @@ ln -s startplasma-x11 %{buildroot}%{_kf5_bindir}/startkde
 # remove/replace items to be customized
 ln -sf \
   %{_datadir}/backgrounds/default.png \
-  %{buildroot}%{_datadir}/plasma/look-and-feel/org.fedoraproject.fedora.desktop/org.kde.breeze/contents/components/artwork/background.png
+  %{buildroot}%{_datadir}/plasma/look-and-feel/org.fedoraproject.fedora.desktop/contents/components/artwork/background.png
 
 # make fedora-breeze sddm theme variant.
 cp -alf %{buildroot}%{_datadir}/sddm/themes/breeze/ \
