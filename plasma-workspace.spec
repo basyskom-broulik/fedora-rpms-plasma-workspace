@@ -27,8 +27,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.26.90
-Release: 3%{?dist}
+Version: 5.26.5
+Release: 2%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -785,14 +785,8 @@ fi
 
 
 %changelog
-* Tue Jan 24 2023 Adam Williamson <awilliam@redhat.com> - 5.26.90-3
-- rebuild for new libgps
-
-* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 5.26.90-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Thu Jan 19 2023 Marc Deop <marcdeop@fedoraproject.org> - 5.26.90-1
-- 5.26.90
+* Tue Jan 24 2023 Adam Williamson <awilliam@redhat.com> - 5.26.5-2
+- Rebuild for new libgps
 
 * Thu Jan 05 2023 Justin Zobel <justin@1707.io> - 5.26.5-1
 - Update to 5.26.5
