@@ -5,14 +5,14 @@
 %global kf5_version_min 5.98.0
 
 # Control wayland by default
-%if (0%{?rhel} && 0%{?rhel} < 9)
+%if (0%{?rhel} && 0%{?rhel} <= 9)
 %bcond_with wayland_default
 %else
 %bcond_without wayland_default
 %endif
 
 # Control sddm wayland by default
-%if (0%{?fedora} && 0%{?fedora} < 38) || (0%{?rhel} && 0%{?rhel} < 9)
+%if (0%{?fedora} && 0%{?fedora} < 38) || (0%{?rhel} && 0%{?rhel} <= 9)
 %bcond_with sddm_wayland_default
 %else
 %bcond_without sddm_wayland_default
