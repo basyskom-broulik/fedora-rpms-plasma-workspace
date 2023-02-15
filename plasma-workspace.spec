@@ -119,6 +119,7 @@ BuildRequires:  libqalculate-devel
 BuildRequires:  kf5-kholidays-devel
 BuildRequires:  kf5-prison-devel
 BuildRequires:  libicu-devel
+BuildRequires:  pkgconfig(wayland-protocols)
 
 BuildRequires:  qt5-qtbase-devel >= 5.15
 BuildRequires:  qt5-qtbase-private-devel
