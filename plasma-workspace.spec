@@ -65,9 +65,6 @@ Source41:       spice-vdagent.conf
 ## upstream Patches (master branch)
 
 ## upstreamable Patches
-# Ensure global shortcuts don't work in login sessions
-# From: https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/2650
-Patch050:       sddm-wayland-session-Disable-global-shortcuts.patch
 
 ## downstream Patches
 # default to folderview (instead of desktop) containment, see also
