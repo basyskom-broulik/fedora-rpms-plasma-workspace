@@ -27,8 +27,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.26.5
-Release: 1.1%{?dist}
+Version: 5.27.2
+Release: 1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -135,6 +135,7 @@ BuildRequires:  kf5-rpm-macros >= %{kf5_version_min}
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  extra-cmake-modules
 BuildRequires:  kf5-baloo-devel >= %{kf5_version_min}
+BuildRequires:  kf5-libkexiv2-devel >= %{kf5_version_min}
 BuildRequires:  kf5-kactivities-stats-devel >= %{kf5_version_min}
 BuildRequires:  kf5-karchive-devel >= %{kf5_version_min}
 BuildRequires:  kf5-kcmutils-devel >= %{kf5_version_min}
@@ -185,6 +186,7 @@ BuildRequires:  PackageKit-Qt5-devel
 BuildRequires:  qt5-qtbase-static
 
 BuildRequires:  kuserfeedback-devel
+BuildRequires:  wayland-protocols-devel
 BuildRequires:  plasma-wayland-protocols-devel
 # Commented out and hardcoded on the next line exclusively due to a re-spin
 # with an extra .1 in the version
@@ -203,6 +205,10 @@ BuildRequires:  cmake(AppStreamQt) >= 0.10.4
 
 # when kded_desktopnotifier.so moved here
 Conflicts:      kio-extras < 5.4.0
+
+%if 0%{?fedora} > 35
+Recommends:     plasma-welcome
+%endif
 
 %if 0%{?fedora} || 0%{?rhel} > 7
 Recommends:     %{name}-geolocation = %{version}-%{release}
@@ -605,6 +611,7 @@ fi
 %{_sysconfdir}/xdg/startkderc
 %endif
 %{_sysconfdir}/xdg/autostart/*.desktop
+%{_datadir}/zsh/site-functions/_plasmashell
 %{_datadir}/icons/hicolor/*/*/*font*.png
 %{_datadir}/icons/hicolor/scalable/apps/preferences-desktop-font-installer.svgz
 %{_datadir}/desktop-directories/*.directory
@@ -691,7 +698,6 @@ fi
 %if 0%{?kf5_pim}
 %{_kf5_qtplugindir}/plasmacalendarplugins/
 %endif
-%{_kf5_qtplugindir}/*.so
 %exclude %{_kf5_qtplugindir}/plasma/dataengine/plasma_engine_geolocation.so
 %exclude %{_kf5_qtplugindir}/plasma/geolocationprovider/plasma-geolocation-gps.so
 %exclude %{_kf5_qtplugindir}/plasma/geolocationprovider/plasma-geolocation-ip.so
@@ -704,7 +710,9 @@ fi
 %{_qt5_plugindir}/plasma/kcms/systemsettings/kcm_*.so
 %{_libdir}/kconf_update_bin/krunnerhistory
 %{_libdir}/kconf_update_bin/krunnerglobalshortcuts
+%{_libdir}/kconf_update_bin/plasmashell-5.27-use-panel-thickness-in-default-group
 %{_kf5_qtplugindir}/kf5/parts/kfontviewpart.so
+%{_kf5_qtplugindir}/kf5/thumbcreator/fontthumbnail.so
 %{_kf5_qtplugindir}/plasma/containmentactions/plasma_containmentactions_applauncher.so
 %{_kf5_qtplugindir}/plasma/containmentactions/plasma_containmentactions_contextmenu.so
 %{_kf5_qtplugindir}/plasma/containmentactions/plasma_containmentactions_paste.so
@@ -717,6 +725,7 @@ fi
 %{_libexecdir}/plasma-sourceenv.sh
 %{_kf5_datadir}/kconf_update/krunnerhistory.upd
 %{_kf5_datadir}/kconf_update/krunnerglobalshortcuts2.upd
+%{_kf5_datadir}/kconf_update/plasmashell-5.27-use-panel-thickness-in-default-group.upd
 %{_kf5_datadir}/kglobalaccel/org.kde.krunner.desktop
 
 %files geolocation
@@ -782,8 +791,31 @@ fi
 
 
 %changelog
-* Mon Feb 13 2023 Troy Dawson <tdawson@redhat.com> - 5.26.5-1.1
-- Set X11 as default instead of wayland
+* Tue Feb 28 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.2-1
+- 5.27.2
+
+* Tue Feb 21 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.1-1
+- 5.27.1
+- Recommends plasma-welcome on Fedora
+
+* Mon Feb 20 2023 Neal Gompa <ngompa@fedoraproject.org> - 5.27.0-4
+- Add patch to disable global shortcuts at login (#2171332)
+
+* Wed Feb 15 2023 Marc Deop <marcdeop@fedoraproject.org> - 5.27.0-3
+- Add wayland-protocols-devel BR
+- Add kf5-libkexiv2-devel BR
+
+* Tue Feb 14 2023 Marc Deop marcdeop@fedoraproject.org - 5.27.0-2
+- Rebuild against new sources
+
+* Thu Feb 09 2023 Marc Deop <marcdeop@fedoraproject.org> - 5.27.0-1
+- 5.27.0
+
+* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 5.26.90-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
+
+* Thu Jan 19 2023 Marc Deop <marcdeop@fedoraproject.org> - 5.26.90-1
+- 5.26.90
 
 * Thu Jan 05 2023 Justin Zobel <justin@1707.io> - 5.26.5-1
 - Update to 5.26.5
