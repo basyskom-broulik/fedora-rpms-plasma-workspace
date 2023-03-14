@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.27.2
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -792,6 +792,9 @@ fi
 
 
 %changelog
+* Mon Mar 13 2023 Adam Williamson <awilliam@redhat.com> - 5.27.2-3
+- Rebuild with no changes for F38 Bodhi purposes
+
 * Mon Mar 13 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.2-2
 - Add Requires: kde-settings-sddm to sddm-breeze subpackage
 
