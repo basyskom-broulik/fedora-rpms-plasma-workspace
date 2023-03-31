@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.24.6
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -67,6 +67,7 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream Patches (master branch)
+Patch0:         https://invent.kde.org/plasma/plasma-workspace/-/commit/d693026676cc6bf2b7c23e9ff4b620679cf15d10.patch
 
 ## upstreamable Patches
 
@@ -465,6 +466,7 @@ BuildArch: noarch
 %setup -q -a 19 -a 20
 
 ## upstream patches
+%patch0 -p1 -b .kded-deadlock
 
 ## upstreamable patches
 
@@ -786,6 +788,9 @@ fi
 
 
 %changelog
+* Fri Mar 31 2023 Orion Poplawski <orion@nwra.com> - 5.24.6-3
+- Add upstream patch to fix kded deadlock
+
 * Fri Jul 29 2022 Troy Dawson <tdawson@redhat.com> - 5.24.6-2
 - Build plasma-lookandfeel-fedora on everything
 
