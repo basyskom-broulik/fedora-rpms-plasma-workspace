@@ -434,7 +434,7 @@ Supplements:    (sddm and plasma-workspace-wayland)
 %if ! (0%{?fedora} && 0%{?fedora} < 38)
 # Replace sddm-x11 with sddm-wayland-plasma
 ## N.B.: If sddm gets updated in F36/F37, this will need to be bumped
-Obsoletes:      sddm-x11 <= 0.19.0^git20230320.e07e805-2
+Obsoletes:      sddm-x11 < 0.19.0^git20230320.e07e805-3
 %endif
 %endif
 BuildArch:      noarch
