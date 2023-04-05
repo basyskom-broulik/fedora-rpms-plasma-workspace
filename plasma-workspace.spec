@@ -27,8 +27,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.24.6
-Release: 3%{?dist}
+Version: 5.24.7
+Release: 1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -788,6 +788,9 @@ fi
 
 
 %changelog
+* Wed Apr 05 2023 Troy Dawson <tdawson@redhat.com> - 5.24.7-1
+- Update to 5.24.7
+
 * Fri Mar 31 2023 Orion Poplawski <orion@nwra.com> - 5.24.6-3
 - Add upstream patch to fix kded deadlock
 
