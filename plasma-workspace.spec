@@ -67,7 +67,6 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream Patches (master branch)
-Patch0:         https://invent.kde.org/plasma/plasma-workspace/-/commit/d693026676cc6bf2b7c23e9ff4b620679cf15d10.patch
 
 ## upstreamable Patches
 
@@ -466,7 +465,6 @@ BuildArch: noarch
 %setup -q -a 19 -a 20
 
 ## upstream patches
-%patch0 -p1 -b .kded-deadlock
 
 ## upstreamable patches
 
@@ -790,6 +788,7 @@ fi
 %changelog
 * Wed Apr 05 2023 Troy Dawson <tdawson@redhat.com> - 5.24.7-1
 - Update to 5.24.7
+- Upstream patch in 5.24.7, removed patch
 
 * Fri Mar 31 2023 Orion Poplawski <orion@nwra.com> - 5.24.6-3
 - Add upstream patch to fix kded deadlock
