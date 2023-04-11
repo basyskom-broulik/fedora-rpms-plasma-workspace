@@ -27,7 +27,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.27.2
+Version: 5.27.4.1
 Release: 1%{?dist}
 
 License: GPLv2+
@@ -76,6 +76,9 @@ Patch105:       plasma-workspace-5.21.90-folderview_layout.patch
 Patch106:       plasma-workspace-5.25.90-enable-open-terminal-action.patch
 # default to enable the lock/logout actions
 Patch107:       plasma-workspace-5.25.90-enable-lock-logout-action.patch
+# Hide virtual keyboard indicator on sddm.
+# Do not remove this as it breaks Fedora's QA policy
+Patch108:       hide-virtual-keyboard-indicator-on-sddm.patch
 
 # udev
 BuildRequires:  zlib-devel
@@ -392,6 +395,7 @@ Requires: %{name}-geolocation = %{version}-%{release}
 
 %package -n sddm-breeze
 Summary:        SDDM breeze theme
+Requires:       kde-settings-sddm
 # upgrade path, when sddm-breeze was split out
 Obsoletes: plasma-workspace < 5.3.2-8
 Requires:       kf5-plasma >= %{kf5_version_min}
@@ -423,6 +427,11 @@ Requires:       kwin-wayland >= %{majmin_ver}
 Requires:       maliit-keyboard
 %if %{with sddm_wayland_default}
 Supplements:    (sddm and plasma-workspace-wayland)
+%if ! (0%{?fedora} && 0%{?fedora} < 38)
+# Replace sddm-x11 with sddm-wayland-plasma
+## N.B.: If sddm gets updated in F36/F37, this will need to be bumped
+Obsoletes:      sddm-x11 < 0.19.0^git20230320.e07e805-3
+%endif
 %endif
 BuildArch:      noarch
 
@@ -791,6 +800,30 @@ fi
 
 
 %changelog
+* Tue Apr 04 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.4.1-1
+- 5.27.4.1
+
+* Tue Apr 04 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.4-1
+- 5.27.4
+
+* Mon Apr 03 2023 Neal Gompa <ngompa@fedoraproject.org> - 5.27.3-4
+- Add Obsoletes sddm-x11 for sddm-wayland transition in F38+
+
+* Mon Mar 27 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.3-3
+- Add patch to hide the virtual keyboard indicator from sddm
+
+* Wed Mar 22 2023 Adam Williamson <awilliam@redhat.com> - 5.27.3-2
+- Backport MR #2767 to fix slow startup issue (#2179998)
+
+* Tue Mar 14 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.3-1
+- 5.27.3
+
+* Mon Mar 13 2023 Adam Williamson <awilliam@redhat.com> - 5.27.2-3
+- Rebuild with no changes for F38 Bodhi purposes
+
+* Mon Mar 13 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.2-2
+- Add Requires: kde-settings-sddm to sddm-breeze subpackage
+
 * Tue Feb 28 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.2-1
 - 5.27.2
 
