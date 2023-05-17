@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.27.4.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -800,6 +800,9 @@ fi
 
 
 %changelog
+* Wed May 17 2023 Troy Dawson <tdawson@redhat.com> - 5.27.4.1-3
+- Rebuild for qt5 update
+
 * Wed Apr 05 2023 Neal Gompa <ngompa@fedoraproject.org> - 5.27.4.1-2
 - Bump sddm Obsoletes for F38+
 
