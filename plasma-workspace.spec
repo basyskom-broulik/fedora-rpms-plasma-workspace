@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.27.8
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -229,7 +229,7 @@ Requires:       (policycoreutils if selinux-policy)
 Requires:       kactivitymanagerd%{?_isa} >= %{majmin_ver}
 Requires:       khotkeys%{?_isa} >= %{majmin_ver}
 Requires:       ksystemstats%{?_isa} >= %{majmin_ver}
-Requires:       kf5-baloo >= %{kf5_version_min}
+Requires:       kf5-baloo-file >= %{kf5_version_min}
 Requires:       kf5-kded >= %{kf5_version_min}
 Requires:       kf5-kdoctools >= %{kf5_version_min}
 Requires:       kf5-kglobalaccel >= %{kf5_version_min}
@@ -809,6 +809,9 @@ fi
 
 
 %changelog
+* Mon Oct 16 2023 Alessandro Astone <ales.astone@gmail.com> - 5.27.8-3
+- Require baloo service, not commandline tools
+
 * Fri Sep 22 2023 Neal Gompa <ngompa@fedoraproject.org> - 5.27.8-2
 - Recommend orca for a11y and require xdg-desktop-portal-kde for wayland
 
