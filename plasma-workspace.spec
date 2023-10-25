@@ -27,7 +27,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.27.9
+Version: 5.27.9.1
 Release: 1%{?dist}
 
 License: GPLv2+
@@ -41,7 +41,8 @@ URL:     https://invent.kde.org/plasma/%{name}
 %global majmin_ver %(echo %{version} | cut -d. -f1,2)
 %global stable stable
 %endif
-Source0: http://download.kde.org/%{stable}/plasma/%{version}/%{name}-%{version}.tar.xz
+# Sometimes, KDE releases the odd "bugfix" but keeps the release in the same folder.
+Source0: http://download.kde.org/%{stable}/plasma/%(echo %{version} | cut -d. -f1,2,3)/%{name}-%{version}.tar.xz
 
 # filter qml/plugins provides
 %global __provides_exclude_from ^(%{_kf5_qmldir}/.*\\.so|%{_kf5_qtplugindir}/.*\\.so)$
@@ -809,6 +810,9 @@ fi
 
 
 %changelog
+* Wed Oct 25 2023 Steve Cossette <farchord@gmail.com> - 5.27.9.1-1
+- 5.27.9.1
+
 * Tue Oct 24 2023 Steve Cossette <farchord@gmail.com> - 5.27.9-1
 - 5.27.9
 
