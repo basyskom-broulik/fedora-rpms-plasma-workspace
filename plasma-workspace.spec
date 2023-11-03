@@ -468,6 +468,8 @@ Requires:       %{name} = %{version}-%{release}
 Requires:       kwin-x11 >= %{majmin_ver_kf5}
 Requires:       xorg-x11-server-Xorg
 Requires:       xsetroot
+# Plasma X11 is deprecated and will be removed with Plasma 6.0
+Provides:       deprecated()
 %description x11
 %{summary}.
 
