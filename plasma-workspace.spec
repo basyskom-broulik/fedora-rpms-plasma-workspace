@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.27.9.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -55,6 +55,11 @@ Source20:       breeze-fedora-0.2.tar.gz
 ## in the repective pkgs themselves? -- rdieter)
 Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
+
+# upstream patches
+# https://invent.kde.org/plasma/plasma-workspace/-/commit/b8544fc070e88614feb9c198f6ea910c91f3c5d5
+# https://bugzilla.redhat.com/show_bug.cgi?id=2250757
+Patch1:         b8544fc070e88614feb9c198f6ea910c91f3c5d5.patch
 
 ## upstreamable Patches
 
@@ -805,6 +810,9 @@ fi
 
 
 %changelog
+* Sat Nov 25 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.9.1-3
+- Add upstream patch #2250757
+
 * Fri Nov 03 2023 Neal Gompa <ngompa@fedoraproject.org> - 5.27.9.1-2
 - Mark plasma-workspace-x11 as deprecated
 
