@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.27.6
-Release: 1%{?dist}
+Release: 1%{?dist}.1
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -417,13 +417,8 @@ Recommends:     qt5-qtvirtualkeyboard
 # org.kde.plasma.workspace.keyboardlayout
 Requires:       %{name} = %{version}-%{release}
 # /usr/share/backgrounds/default.png
-%if 0%{?fedora}
 BuildRequires:  desktop-backgrounds-compat
 Requires:       desktop-backgrounds-compat
-%endif
-%if 0%{?rhel}
-Requires:       system-logos
-%endif
 BuildArch: noarch
 %description -n sddm-breeze
 %{summary}.
@@ -809,6 +804,9 @@ fi
 
 
 %changelog
+* Wed Nov 29 2023 Troy Dawson <tdawson@redhat.com> - 5.27.6-1.1
+- Requires: desktop-backgrounds-compat for RHEL
+
 * Sun Jun 25 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.6-1
 - 5.27.6
 
