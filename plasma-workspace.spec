@@ -81,8 +81,6 @@ BuildRequires:  libraw1394-devel
 BuildRequires:  gpsd-devel
 BuildRequires:  libqalculate-devel
 %global kf6_pim 1
-BuildRequires:  kf6-kholidays-devel
-BuildRequires:  kf6-prison-devel
 BuildRequires:  libicu-devel
 
 BuildRequires:  qt6-qtbase-devel
@@ -98,6 +96,7 @@ BuildRequires:  kf6-rpm-macros
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  systemd
+
 BuildRequires:  extra-cmake-modules
 BuildRequires:  cmake(KF6Baloo)
 BuildRequires:  cmake(KF6Archive)
@@ -122,7 +121,8 @@ BuildRequires:  cmake(KF6TextWidgets)
 BuildRequires:  cmake(KF6UnitConversion)
 BuildRequires:  cmake(KF6Wallet)
 BuildRequires:  cmake(KF6ThreadWeaver)
-BuildRequires:  cmake(KF6Kirigami2)
+BuildRequires:  cmake(KF6Kirigami)
+BuildRequires:  cmake(KF6KirigamiAddons)
 BuildRequires:  cmake(KF6QuickCharts)
 BuildRequires:  cmake(KF6StatusNotifierItem)
 BuildRequires:  cmake(KF6Svg)
@@ -130,10 +130,10 @@ BuildRequires:  cmake(KF6Plasma5Support)
 BuildRequires:  cmake(KF6KDED)
 BuildRequires:  cmake(KF6NetworkManagerQt)
 BuildRequires:  cmake(KF6Screen)
-BuildRequires:  cmake(Plasma)
-BuildRequires:  cmake(KWayland)
-BuildRequires:  kf6-kirigami2-addons
-Requires:       kf6-kirigami2-addons
+BuildRequires:  cmake(KF6Holidays)
+BuildRequires:  cmake(KF6Prison)
+BuildRequires:  cmake(KF6UserFeedback)
+
 BuildRequires:  wayland-devel >= 1.3.0
 BuildRequires:  libksysguard-devel
 BuildRequires:  kscreenlocker-devel
@@ -143,6 +143,8 @@ BuildRequires:  cmake(Phonon4Qt6)
 BuildRequires:  PackageKit-Qt6-devel
 BuildRequires:  cmake(KExiv2Qt6)
 
+BuildRequires:  cmake(Plasma)
+BuildRequires:  cmake(KWayland)
 BuildRequires:  cmake(PlasmaActivities)
 BuildRequires:  cmake(PlasmaActivitiesStats)
 
@@ -154,7 +156,6 @@ BuildRequires:  qt6-qtbase-static
 BuildRequires:  cmake(Qt6Core5Compat)
 BuildRequires:  pkgconfig(libxcrypt)
 
-BuildRequires:  cmake(KUserFeedbackQt6)
 BuildRequires:  wayland-protocols-devel
 BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  plasma-breeze-devel >= %{version}
@@ -187,8 +188,6 @@ Requires:       libkworkspace6%{?_isa} = %{version}-%{release}
 # for selinux settings
 Requires:       (policycoreutils if selinux-policy)
 
-# for libkdeinit5_*
-%{?kf6_kinit_requires}
 Requires:       kactivitymanagerd%{?_isa}
 Requires:       ksystemstats%{?_isa}
 Requires:       kf6-baloo
@@ -196,6 +195,8 @@ Requires:       kf6-kded
 Requires:       kf6-kdoctools
 Requires:       kf6-kglobalaccel
 Requires:       kf6-kquickcharts
+Requires:       kf6-kirigami
+Requires:       kf6-kirigami-addons
 
 # The new volume control for PulseAudio
 %if 0%{?fedora} || 0%{?rhel} > 7
@@ -614,7 +615,6 @@ fi
 %{_kf6_metainfodir}/*.xml
 %{_kf6_datadir}/applications/kcm_*
 %{_kf6_datadir}/applications/org.kde.plasmashell.desktop
-#%%{_kf6_datadir}/applications/org.kde.systemmonitor.desktop
 %{_kf6_datadir}/applications/org.kde.kcolorschemeeditor.desktop
 %{_kf6_datadir}/applications/org.kde.kfontview.desktop
 %{_kf6_datadir}/applications/org.kde.plasmawindowed.desktop
