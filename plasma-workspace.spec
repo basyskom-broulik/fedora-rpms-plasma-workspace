@@ -3,8 +3,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.27.80
-Release: 15%{?dist}
+Version: 5.90.0
+Release: 1%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND LicenseRef-KDE-Accepted-GPL AND LicenseRef-KDE-Accepted-LGPL AND MIT
 URL:     https://invent.kde.org/plasma/%{name}
@@ -121,18 +121,17 @@ BuildRequires:  cmake(KF6TextEditor)
 BuildRequires:  cmake(KF6TextWidgets)
 BuildRequires:  cmake(KF6UnitConversion)
 BuildRequires:  cmake(KF6Wallet)
-BuildRequires:  cmake(KF6Plasma)
 BuildRequires:  cmake(KF6ThreadWeaver)
 BuildRequires:  cmake(KF6Kirigami2)
 BuildRequires:  cmake(KF6QuickCharts)
 BuildRequires:  cmake(KF6StatusNotifierItem)
-BuildRequires:  cmake(KF6Wayland)
 BuildRequires:  cmake(KF6Svg)
 BuildRequires:  cmake(KF6Plasma5Support)
-BuildRequires:  cmake(KF6ActivitiesStats)
 BuildRequires:  cmake(KF6KDED)
 BuildRequires:  cmake(KF6NetworkManagerQt)
 BuildRequires:  cmake(KF6Screen)
+BuildRequires:  cmake(Plasma)
+BuildRequires:  cmake(KWayland)
 BuildRequires:  kf6-kirigami2-addons
 Requires:       kf6-kirigami2-addons
 BuildRequires:  wayland-devel >= 1.3.0
@@ -143,6 +142,9 @@ BuildRequires:  layer-shell-qt-devel
 BuildRequires:  cmake(Phonon4Qt6)
 BuildRequires:  PackageKit-Qt6-devel
 BuildRequires:  cmake(KExiv2Qt6)
+
+BuildRequires:  cmake(PlasmaActivities)
+BuildRequires:  cmake(PlasmaActivitiesStats)
 
 # workaround for
 #   The imported target "Qt5::XkbCommonSupport" references the file
@@ -161,7 +163,6 @@ BuildRequires:  chrpath
 BuildRequires:  desktop-file-utils
 
 # Optional
-BuildRequires:  cmake(KF6Activities)
 %if 0%{?fedora}
 BuildRequires:  cmake(AppStreamQt) >= 0.10.4
 %endif
@@ -533,7 +534,7 @@ cat *.lang | sort | uniq -u > %{name}.lang
 
 
 %check
-desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.{plasmashell,systemmonitor,kcolorschemeeditor,kfontview,plasmawindowed}.desktop
+desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.{plasmashell,kcolorschemeeditor,kfontview,plasmawindowed}.desktop
 
 %post
 if [ -s /usr/sbin/setsebool ] ; then
@@ -559,7 +560,6 @@ fi
 %{_kf6_bindir}/plasma-localegen-helper
 %{_kf6_bindir}/plasma-shutdown
 %{_kf6_bindir}/plasma_waitforname
-%{_kf6_bindir}/systemmonitor
 %{_kf6_bindir}/xembedsniproxy
 %{_kf6_bindir}/kcolorschemeeditor
 %{_kf6_bindir}/kde-systemd-start-condition
@@ -614,7 +614,7 @@ fi
 %{_kf6_metainfodir}/*.xml
 %{_kf6_datadir}/applications/kcm_*
 %{_kf6_datadir}/applications/org.kde.plasmashell.desktop
-%{_kf6_datadir}/applications/org.kde.systemmonitor.desktop
+#%%{_kf6_datadir}/applications/org.kde.systemmonitor.desktop
 %{_kf6_datadir}/applications/org.kde.kcolorschemeeditor.desktop
 %{_kf6_datadir}/applications/org.kde.kfontview.desktop
 %{_kf6_datadir}/applications/org.kde.plasmawindowed.desktop
@@ -745,6 +745,9 @@ fi
 
 
 %changelog
+* Sun Dec 03 2023 Justin Zobel <justin.zobel@gmail.com> - 5.90.0-1
+- Update to 5.90.0
+
 * Wed Nov 29 2023 Jan Grulich <jgrulich@redhat.com> - 5.27.80-15
 - Rebuild (qt6)
 
