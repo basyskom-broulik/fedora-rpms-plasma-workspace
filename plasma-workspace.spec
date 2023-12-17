@@ -27,15 +27,13 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.27.9.1
-Release: 3%{?dist}
+Version: 5.27.10
+Release: 1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
 
-# Temporary commenting out as there is a re-release
-#Source0: http://download.kde.org/%{stable_kf5}/plasma/%{version}/%{name}-%{version}.tar.xz
-Source0: http://download.kde.org/%{stable_kf5}/plasma/5.27.9/%{name}-%{version}.tar.xz
+Source0: http://download.kde.org/%{stable_kf5}/plasma/%{version}/%{name}-%{version}.tar.xz
 
 # filter qml/plugins provides
 %global __provides_exclude_from ^(%{_kf5_qmldir}/.*\\.so|%{_kf5_qtplugindir}/.*\\.so)$
@@ -57,9 +55,6 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 # upstream patches
-# https://invent.kde.org/plasma/plasma-workspace/-/commit/b8544fc070e88614feb9c198f6ea910c91f3c5d5
-# https://bugzilla.redhat.com/show_bug.cgi?id=2250757
-Patch1:         b8544fc070e88614feb9c198f6ea910c91f3c5d5.patch
 
 ## upstreamable Patches
 
@@ -805,6 +800,9 @@ fi
 
 
 %changelog
+* Sat Dec 16 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.10-1
+- 5.27.10
+
 * Sat Nov 25 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.9.1-3
 - Add upstream patch #2250757
 
