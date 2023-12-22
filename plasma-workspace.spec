@@ -584,6 +584,7 @@ fi
 %{_kf6_datadir}/kstyle/
 %{_sysconfdir}/xdg/startkderc
 %{_sysconfdir}/xdg/autostart/*.desktop
+%{_datadir}/zsh/site-functions/_krunner
 %{_datadir}/zsh/site-functions/_plasmashell
 %{_datadir}/icons/hicolor/*/*/*font*.png
 %{_datadir}/icons/hicolor/scalable/apps/preferences-desktop-font-installer.svgz
@@ -671,6 +672,8 @@ fi
 %{_kf6_qtplugindir}/plasma/kcms/systemsettings_qwidgets/kcm_fontinst.so
 %{_libexecdir}/plasma-sourceenv.sh
 %{_kf6_datadir}/kconf_update/plasma6.0-remove-dpi-settings.upd
+%{_kf6_datadir}/kconf_update/plasmashell-6.0-keep-default-floating-setting-for-plasma-5-panels.upd
+%{_kf6_datadir}/kconf_update/plasma6.0-remove-old-shortcuts.upd
 %{_libdir}/kconf_update_bin/plasma6.0-remove-old-shortcuts
 %{_libdir}/kconf_update_bin/plasmashell-6.0-keep-default-floating-setting-for-plasma-5-panels
 %{_libdir}/kconf_update_bin/plasma6.0-remove-dpi-settings
