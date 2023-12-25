@@ -4,7 +4,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.91.0
-Release: 3%{?dist}
+Release: 2%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
 URL:     https://invent.kde.org/plasma/%{name}
@@ -248,9 +248,6 @@ Requires:        maliit-keyboard
 # lockscreen look-and-feel imports qml: QtQuick.VirtualKeyboard
 Requires:        qt6-qtvirtualkeyboard
 
-# logout screen and lockscreen import qml org.kde.breeze
-Requires:        qqc2-breeze-style
-
 Requires:        (uresourced if systemd-oomd-defaults)
 
 # needed for task manager thumbnails under wayland and for things like
@@ -428,8 +425,6 @@ Summary:  Fedora look-and-feel for Plasma
 Requires: %{name} = %{version}-%{release}
 # lockscreen look-and-feel imports qml: QtQuick.VirtualKeyboard
 Requires: qt6-qtvirtualkeyboard
-# logout screen and lockscreen import qml org.kde.breeze
-Requires: qqc2-breeze-style
 # when switched to noarch
 Obsoletes: plasma-lookandfeel-fedora < 5.8.0-5
 # https://bugzilla.redhat.com/show_bug.cgi?id=1356890
@@ -722,9 +717,6 @@ fi
 
 
 %changelog
-* Mon Dec 25 2023 Alessandro Astone <ales.astone@gmail.com> - 5.91.0-3
-- Add requires qqc2-breeze-style for the logout screen and lockscreen
-
 * Sat Dec 23 2023 Neal Gompa <ngompa@fedoraproject.org> - 5.91.0-2
 - Clean up uneeded conditionals in packaging
 
