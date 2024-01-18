@@ -39,6 +39,11 @@ Patch107:       plasma-workspace-5.27.80-enable-lock-logout-action.patch
 # Do not remove this as it breaks Fedora's QA policy
 Patch108:       hide-virtual-keyboard-indicator-on-sddm.patch
 
+# Upstream:: Will be fixed in RC2.
+# Patch to fix clicking in the taskbar, doesn't always minimize the app
+# https://invent.kde.org/plasma/plasma-workspace/-/commit/ef9b3c4a9995ee480e271eb8df4030b78b3cbc06
+Patch200:       5.92.0-fix-clicking-app-in-taskbar.patch
+
 # udev
 BuildRequires:  zlib-devel
 BuildRequires:  libGL-devel

@@ -1,0 +1,97 @@
+From ef9b3c4a9995ee480e271eb8df4030b78b3cbc06 Mon Sep 17 00:00:00 2001
+From: Vlad Zahorodnii <vlad.zahorodnii@kde.org>
+Date: Mon, 15 Jan 2024 11:15:19 +0200
+Subject: [PATCH] libtaskmanager: Fix initialization of IsActive in
+ WaylandTasksModel
+
+The IsActive role does not represent state_active anymore, but rather
+the activeWindow property of the WaylandTasksModel::Private.
+
+Unlike Wayland windows, X11 windows can be already active when they are
+added. So this case needs to be handled in order to properly initialize
+the activeWindow property.
+
+BUG: 478951
+
+
+(cherry picked from commit df5a6097401124b8ecad874ae1a7e01df5e61028)
+---
+ libtaskmanager/waylandtasksmodel.cpp | 48 +++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 19 deletions(-)
+
+diff --git a/libtaskmanager/waylandtasksmodel.cpp b/libtaskmanager/waylandtasksmodel.cpp
+index ec9d6f13b2..96d237a79b 100644
+--- a/libtaskmanager/waylandtasksmodel.cpp
++++ b/libtaskmanager/waylandtasksmodel.cpp
+@@ -489,25 +489,6 @@ void WaylandTasksModel::Private::addWindow(PlasmaWindow *window)
+         return;
+     }
+ 
+-    // Handle transient.
+-    if (PlasmaWindow *leader = window->parentWindow.data()) {
+-        transients.insert(window, leader);
+-
+-        // Update demands attention state for leader.
+-        if (window->windowState.testFlag(PlasmaWindow::state::state_demands_attention)) {
+-            transientsDemandingAttention.insert(leader, window);
+-            dataChanged(leader, QVector<int>{IsDemandingAttention});
+-        }
+-    } else {
+-        const int count = windows.size();
+-
+-        q->beginInsertRows(QModelIndex(), count, count);
+-
+-        windows.emplace_back(window);
+-
+-        q->endInsertRows();
+-    }
+-
+     auto removeWindow = [window, this] {
+         auto it = findWindow(window);
+         if (it != windows.end()) {
+@@ -560,6 +541,16 @@ void WaylandTasksModel::Private::addWindow(PlasmaWindow *window)
+                           QList<int>{Qt::DecorationRole, AppId, AppName, GenericName, LauncherUrl, LauncherUrlWithoutIcon, SkipTaskbar, CanLaunchNewInstance});
+     });
+ 
++    if (window->windowState & PlasmaWindow::state::state_active) {
++        PlasmaWindow *effectiveActive = window;
++        while (effectiveActive->parentWindow) {
++            effectiveActive = effectiveActive->parentWindow;
++        }
++
++        lastActivated[effectiveActive] = QTime::currentTime();
++        activeWindow = effectiveActive;
++    }
++
+     QObject::connect(window, &PlasmaWindow::activeChanged, q, [window, this] {
+         const bool active = window->windowState & PlasmaWindow::state::state_active;
+ 
+@@ -725,6 +716,25 @@ void WaylandTasksModel::Private::addWindow(PlasmaWindow *window)
+     QObject::connect(window, &PlasmaWindow::activitiesChanged, q, [window, this] {
+         this->dataChanged(window, Activities);
+     });
++
++    // Handle transient.
++    if (PlasmaWindow *leader = window->parentWindow.data()) {
++        transients.insert(window, leader);
++
++        // Update demands attention state for leader.
++        if (window->windowState.testFlag(PlasmaWindow::state::state_demands_attention)) {
++            transientsDemandingAttention.insert(leader, window);
++            dataChanged(leader, QVector<int>{IsDemandingAttention});
++        }
++    } else {
++        const int count = windows.size();
++
++        q->beginInsertRows(QModelIndex(), count, count);
++
++        windows.emplace_back(window);
++
++        q->endInsertRows();
++    }
+ }
+ 
+ const AppData &WaylandTasksModel::Private::appData(PlasmaWindow *window)
+-- 
+GitLab
+
