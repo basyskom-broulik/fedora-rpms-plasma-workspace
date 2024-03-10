@@ -27,7 +27,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.27.10
+Version: 5.27.11
 Release: 1%{?dist}
 
 License: GPLv2+
@@ -800,6 +800,9 @@ fi
 
 
 %changelog
+* Sat Mar 09 2024 Alessandro Astone <ales.astone@gmail.com> - 5.27.11-1
+- 5.27.11
+
 * Sat Dec 16 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.10-1
 - 5.27.10
 
