@@ -27,8 +27,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.27.10
-Release: 1%{?dist}.1
+Version: 5.27.11
+Release: 1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -800,8 +800,8 @@ fi
 
 
 %changelog
-* Tue Feb 20 2024 Troy Dawson <tdawson@redhat.com> - 5.27.10-1.1
-- Set wayland on by default for epel9
+* Sat Mar 09 2024 Alessandro Astone <ales.astone@gmail.com> - 5.27.11-1
+- 5.27.11
 
 * Sat Dec 16 2023 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 5.27.10-1
 - 5.27.10
