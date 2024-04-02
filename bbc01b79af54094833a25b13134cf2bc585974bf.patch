@@ -1,0 +1,29 @@
+From bbc01b79af54094833a25b13134cf2bc585974bf Mon Sep 17 00:00:00 2001
+From: Nicolas Fella <nicolas.fella@gmx.de>
+Date: Mon, 1 Apr 2024 23:15:30 +0200
+Subject: [PATCH] [applet/systemtray] Ensure that the custom icon loader is
+ initialized
+
+Currently it's only initialized if the icon has a custom theme path
+
+BUG: 482645
+---
+ applets/systemtray/statusnotifieritemsource.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/applets/systemtray/statusnotifieritemsource.cpp b/applets/systemtray/statusnotifieritemsource.cpp
+index 71695a34dab..76e52f5296a 100644
+--- a/applets/systemtray/statusnotifieritemsource.cpp
++++ b/applets/systemtray/statusnotifieritemsource.cpp
+@@ -256,7 +256,7 @@ void StatusNotifierItemSource::refreshCallback(QDBusPendingCallWatcher *call)
+         QVariantMap properties = reply.argumentAt<0>();
+         QString path = properties[QStringLiteral("IconThemePath")].toString();
+ 
+-        if (path != m_iconThemePath) {
++        if (!m_customIconLoader || path != m_iconThemePath) {
+             if (!m_customIconLoader) {
+                 m_customIconLoader = new KIconLoader(QString(), QStringList(), this);
+                 m_customIconLoader->setCustomPalette(Plasma::Theme::globalPalette());
+-- 
+GitLab
+

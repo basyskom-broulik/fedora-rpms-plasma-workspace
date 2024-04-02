@@ -4,7 +4,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 6.0.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
 URL:     https://invent.kde.org/plasma/%{name}
@@ -31,6 +31,9 @@ Source41:       spice-vdagent.conf
 ## upstream patches
 # backport rudimentary auto-launch apps on reboot from 6.1 (drop with 6.1)
 Patch101:       https://invent.kde.org/plasma/plasma-workspace/-/commit/660988b0e30ee8ccac98c0cf164b142d70709675.patch
+
+# RHBZ 2272968: systray icon color bug in 6.0.3
+Patch102:       https://invent.kde.org/plasma/plasma-workspace/-/commit/bbc01b79af54094833a25b13134cf2bc585974bf.patch
 
 ## upstreamable Patches
 
@@ -744,6 +747,9 @@ fi
 
 
 %changelog
+* Tue Apr 02 2024 Alessandro Astone <ales.astone@gmail.com> - 6.0.3-2
+- Backport systray icon color bugfix
+
 * Tue Mar 26 2024 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 6.0.3-1
 - 6.0.3
 
