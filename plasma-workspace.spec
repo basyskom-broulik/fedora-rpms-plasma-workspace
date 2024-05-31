@@ -155,7 +155,7 @@ BuildRequires:  pkgconfig(libxcrypt)
 
 BuildRequires:  wayland-protocols-devel
 BuildRequires:  plasma-wayland-protocols-devel
-BuildRequires:  plasma-breeze-devel >= %{version}
+BuildRequires:  plasma-breeze-devel >= %{majmin_ver_kf6}
 
 BuildRequires:  chrpath
 BuildRequires:  desktop-file-utils
