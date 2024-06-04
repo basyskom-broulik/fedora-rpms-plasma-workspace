@@ -28,7 +28,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 5.27.11.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/plasma/%{name}
@@ -55,6 +55,8 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 # upstream patches
+# 5.27.11.1 fix session restore
+Patch102:       https://invent.kde.org/plasma/plasma-workspace/-/commit/0dcf34458d99b07a3d9054ae0c86c656e0dfa7aa.patch
 
 ## upstreamable Patches
 
@@ -800,6 +802,9 @@ fi
 
 
 %changelog
+* Tue Jun 04 2024 Alessandro Astone <ales.astone@gmail.com> - 5.27.11.1-2
+- Fix session restore: rhbz#2290337
+
 * Fri May 31 2024 Alessandro Astone <ales.astone@gmail.com> - 5.27.11.1-1
 - CVE-2024-36041
 
