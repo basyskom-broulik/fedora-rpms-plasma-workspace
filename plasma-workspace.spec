@@ -3,7 +3,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 6.0.5.1
+Version: 6.1.0
 Release: 2%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
@@ -18,9 +18,6 @@ Source100:      kde
 Source101:      kde-fingerprint
 Source102:      kde-smartcard
 
-# breeze fedora sddm theme components
-# includes f40-based preview (better than breeze or nothing at least)
-Source20:       breeze-fedora-0.3.tar.gz
 
 ## systemd user service dependencies
 ## (debating whether these be owned here or somewhere better...
@@ -29,11 +26,6 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream patches
-# backport rudimentary auto-launch apps on reboot from 6.1 (drop with 6.1)
-Patch101:       https://invent.kde.org/plasma/plasma-workspace/-/commit/660988b0e30ee8ccac98c0cf164b142d70709675.patch
-
-# 6.0.5.1 fix session restore
-Patch102:       https://invent.kde.org/plasma/plasma-workspace/-/commit/0dcf34458d99b07a3d9054ae0c86c656e0dfa7aa.patch
 
 ## upstreamable Patches
 
@@ -42,9 +34,6 @@ Patch102:       https://invent.kde.org/plasma/plasma-workspace/-/commit/0dcf3445
 Patch106:       plasma-workspace-5.27.80-enable-open-terminal-action.patch
 # default to enable the lock/logout actions
 Patch107:       plasma-workspace-5.27.80-enable-lock-logout-action.patch
-# Hide virtual keyboard indicator on sddm.
-# Do not remove this as it breaks Fedora's QA policy
-Patch108:       hide-virtual-keyboard-indicator-on-sddm.patch
 # /usr/bin/qtpaths-qt6
 Patch109:       qtpaths-binary-name.patch
 
@@ -161,6 +150,7 @@ BuildRequires:  cmake(PlasmaActivitiesStats)
 #  but this file does not exist.
 BuildRequires:  qt6-qtbase-static
 BuildRequires:  cmake(Qt6Core5Compat)
+BuildRequires:  cmake(QCoro6)
 BuildRequires:  pkgconfig(libxcrypt)
 
 BuildRequires:  wayland-protocols-devel
@@ -360,25 +350,6 @@ Requires: %{name}-geolocation = %{version}-%{release}
 %description geolocation-libs
 %{summary}.
 
-%package -n sddm-breeze
-Summary:        SDDM breeze theme
-Requires:       kde-settings-sddm
-# upgrade path, when sddm-breeze was split out
-Obsoletes: plasma-workspace < 5.3.2-8
-# theme files from breeze plasma
-Requires:       libplasma
-# QML imports:
-# QtQuick.VirtualKeyboard
-Requires:       qt6-qtvirtualkeyboard
-# QML imports:
-# org.kde.plasma.workspace.components
-# org.kde.plasma.workspace.keyboardlayout
-Requires:       %{name} = %{version}-%{release}
-# /usr/share/backgrounds/default.png
-Requires:       desktop-backgrounds-compat
-BuildArch: noarch
-%description -n sddm-breeze
-%{summary}.
 
 %package -n sddm-wayland-plasma
 Summary:        Plasma Wayland SDDM greeter configuration
@@ -398,6 +369,7 @@ BuildArch:      noarch
 %description -n sddm-wayland-plasma
 This package contains configuration and dependencies for SDDM
 to use KWin for the Wayland compositor for the greeter.
+
 
 %package wayland
 Summary:        Wayland support for Plasma
@@ -459,7 +431,7 @@ BuildArch: noarch
 
 
 %prep
-%autosetup -a 20 -p1
+%autosetup -p1
 
 # Populate initial lookandfeel package
 cp -a lookandfeel/org.kde.breeze lookandfeel/org.fedoraproject.fedora
@@ -494,18 +466,6 @@ ln -sr %{buildroot}%{_kf6_bindir}/startplasma-wayland %{buildroot}%{_kf6_bindir}
 
 # Drop (Wayland) qualifier from plasma.desktop
 sed -E 's| \(.*\)||g' -i %{buildroot}%{_datadir}/wayland-sessions/plasma.desktop
-
-# make fedora-breeze sddm theme variant.
-cp -alf %{buildroot}%{_datadir}/sddm/themes/breeze/ \
-        %{buildroot}%{_datadir}/sddm/themes/01-breeze-fedora
-# replace items
-install -m644 -p breeze-fedora/* \
-        %{buildroot}%{_datadir}/sddm/themes/01-breeze-fedora/
-# Set Fedora background
-sed -i -e 's|^background=.*$|background=/usr/share/backgrounds/default.png|g' %{buildroot}%{_datadir}/sddm/themes/01-breeze-fedora/theme.conf
-# Set Fedora distro vendor logo
-sed -i -e 's|^showlogo=.*$|showlogo=shown|g' %{buildroot}%{_datadir}/sddm/themes/01-breeze-fedora/theme.conf
-sed -i -e 's|^logo=.*$|logo=%{_datadir}/pixmaps/fedora_whitelogo.svg|g' %{buildroot}%{_datadir}/sddm/themes/01-breeze-fedora/theme.conf
 
 # move sddm configuration snippet to the right place
 mkdir -p %{buildroot}%{_prefix}/lib/sddm
@@ -584,6 +544,7 @@ fi
 %{_kf6_datadir}/plasma/avatars/
 %{_kf6_datadir}/plasma/plasmoids/
 %{_kf6_datadir}/plasma/wallpapers/
+%{_kf6_datadir}/plasma/weather/noaa_station_list.xml
 %dir %{_kf6_datadir}/plasma/look-and-feel/
 %{_kf6_datadir}/plasma/look-and-feel/org.kde.breeze.desktop/
 %{_kf6_datadir}/plasma/look-and-feel/org.kde.breezedark.desktop/
@@ -617,6 +578,7 @@ fi
 %{_kf6_datadir}/applications/org.kde.plasmashell.desktop
 %{_kf6_datadir}/applications/org.kde.kcolorschemeeditor.desktop
 %{_kf6_datadir}/applications/org.kde.kfontview.desktop
+%{_kf6_datadir}/applications/org.kde.kfontinst.desktop
 %{_kf6_datadir}/applications/org.kde.plasmawindowed.desktop
 %{_kf6_datadir}/applications/org.kde.plasma-fallback-session-save.desktop
 %{_kf6_datadir}/kio/servicemenus/installfont.desktop
@@ -645,6 +607,7 @@ fi
 
 %files libs
 %{_sysconfdir}/xdg/taskmanagerrulesrc
+%{_libdir}/libbatterycontrol.so.*
 %{_libdir}/libcolorcorrect.so.*
 %{_libdir}/libtaskmanager.so.*
 %{_libdir}/libweather_ion.so.*
@@ -700,6 +663,7 @@ fi
 %{_libdir}/libplasma-geolocation-interface.so.*
 
 %files devel
+%{_libdir}/libbatterycontrol.so
 %{_libdir}/libcolorcorrect.so
 %{_libdir}/libweather_ion.so
 %{_libdir}/libtaskmanager.so
@@ -724,10 +688,6 @@ fi
 %{_includedir}/plasma5support/weather/ion_export.h
 %{_libdir}/libkmpris.so
 
-%files -n sddm-breeze
-%{_datadir}/sddm/themes/breeze/
-%{_datadir}/sddm/themes/01-breeze-fedora/
-
 %files -n sddm-wayland-plasma
 %{_prefix}/lib/sddm/sddm.conf.d/plasma-wayland.conf
 
@@ -747,11 +707,14 @@ fi
 
 
 %changelog
-* Tue Jun 04 2024 Alessandro Astone <ales.astone@gmail.com> - 6.0.5.1-2
-- Fix session restore: rhbz#2290337
+* Tue Jun 18 2024 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 6.1.0-2
+- Rebuild due to upstream re-spin
 
-* Fri May 31 2024 Alessandro Astone <ales.astone@gmail.com> - 6.0.5.1-1
-- CVE-2024-36041
+* Thu Jun 13 2024 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 6.1.0-1
+- 6.1.0
+
+* Fri May 24 2024 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 6.0.90-1
+- 6.0.90
 
 * Wed May 22 2024 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 6.0.5-1
 - 6.0.5
