@@ -3,8 +3,8 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 6.1.3
-Release: 4%{?dist}
+Version: 6.1.4
+Release: 1%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
 URL:     https://invent.kde.org/plasma/%{name}
@@ -26,9 +26,6 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream patches
-
-# See: https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/4504
-Patch200: 0001-freespacenotifier-Rework-to-not-warn-for-read-only-p.patch
 
 ## upstreamable Patches
 
@@ -710,6 +707,9 @@ fi
 
 
 %changelog
+* Fri Aug 09 2024 Steve Cossette <farchord@gmail.com> - 6.1.4-1
+- 6.1.4
+
 * Thu Jul 25 2024 Timothée Ravier <tim@siosm.fr> - 6.1.3-4
 - Backport patch for https://pagure.io/fedora-kde/SIG/issue/539
 
