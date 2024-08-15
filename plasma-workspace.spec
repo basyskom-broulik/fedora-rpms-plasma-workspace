@@ -4,7 +4,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 6.1.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
 URL:     https://invent.kde.org/plasma/%{name}
@@ -446,7 +446,9 @@ EOL
 %build
 %cmake_kf6 \
   -DINSTALL_SDDM_WAYLAND_SESSION:BOOL=ON \
-  -DPLASMA_X11_DEFAULT_SESSION:BOOL=OFF
+  -DPLASMA_X11_DEFAULT_SESSION:BOOL=OFF \
+  -DGLIBC_LOCALE_GEN:BOOL=OFF \
+  -DGLIBC_LOCALE_PREGENERATED:BOOL=ON
 %cmake_build
 
 
@@ -524,7 +526,6 @@ fi
 %{_kf6_bindir}/plasma_session
 %{_kf6_bindir}/plasma-apply-*
 %{_kf6_bindir}/plasma-interactiveconsole
-%{_kf6_bindir}/plasma-localegen-helper
 %{_kf6_bindir}/plasma-shutdown
 %{_kf6_bindir}/plasma_waitforname
 %{_kf6_bindir}/xembedsniproxy
@@ -560,9 +561,7 @@ fi
 %{_datadir}/desktop-directories/*.directory
 %{_datadir}/dbus-1/services/*.service
 %{_datadir}/dbus-1/system-services/org.kde.fontinst.service
-%{_datadir}/dbus-1/system-services/org.kde.localegenhelper.service
 %{_datadir}/dbus-1/system.d/org.kde.fontinst.conf
-%{_datadir}/dbus-1/system.d/org.kde.localegenhelper.conf
 %{_datadir}/knsrcfiles/*.knsrc
 %{_datadir}/kfontinst/icons/hicolor/*/actions/*font*.png
 %{_datadir}/konqsidebartng/virtual_folders/services/fonts.desktop
@@ -585,7 +584,6 @@ fi
 %{_kf6_datadir}/qlogging-categories6/*.categories
 %{_sysconfdir}/xdg/plasmanotifyrc
 %{_kf6_datadir}/polkit-1/actions/org.kde.fontinst.policy
-%{_kf6_datadir}/polkit-1/actions/org.kde.localegenhelper.policy
 %{_userunitdir}/*.service
 %{_userunitdir}/plasma-core.target
 %dir %{_userunitdir}/plasma-core.target.d/
@@ -707,6 +705,9 @@ fi
 
 
 %changelog
+* Thu Aug 15 2024 Alessandro Astone <ales.astone@gmail.com> - 6.1.4-2
+- Set pre-generated locales (rhbz#2300192)
+
 * Fri Aug 09 2024 Steve Cossette <farchord@gmail.com> - 6.1.4-1
 - 6.1.4
 
