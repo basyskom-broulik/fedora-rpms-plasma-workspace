@@ -4,8 +4,9 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 6.1.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 
+# Automatically converted from old format: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT - review is highly recommended.
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
 URL:     https://invent.kde.org/plasma/%{name}
 
@@ -327,7 +328,8 @@ developing applications that use %{name}.
 
 %package        doc
 Summary:        Documentation and user manuals for %{name}
-License:        GFDL
+# Automatically converted from old format: GFDL - review is highly recommended.
+License:        LicenseRef-Callaway-GFDL
 # switch to noarch
 Obsoletes:      plasma-workspace-doc < 5.3.1-2
 Requires:       %{name}-common = %{version}-%{release}
@@ -705,6 +707,9 @@ fi
 
 
 %changelog
+* Wed Sep 04 2024 Miroslav Suchý <msuchy@redhat.com> - 6.1.4-3
+- convert license to SPDX
+
 * Thu Aug 15 2024 Alessandro Astone <ales.astone@gmail.com> - 6.1.4-2
 - Set pre-generated locales (rhbz#2300192)
 
