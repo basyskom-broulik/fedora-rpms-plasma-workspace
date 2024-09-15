@@ -235,6 +235,9 @@ Requires:       /usr/bin/qtpaths-qt6
 
 Requires:       iceauth xrdb xprop
 
+# Set XWayland cursor. Remove in 6.3.0: https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/4700
+Requires:       xsetroot
+
 Requires:       kde-settings-plasma
 
 # Default look-and-feel theme
@@ -709,6 +712,9 @@ fi
 %changelog
 * Tue Sep 10 2024 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 6.1.5-1
 - 6.1.5
+- Add missing dependency on xsetroot.
+  Fixes cursor in some XWayland apps.
+  (https://pagure.io/fedora-kde/SIG/issue/562)
 
 * Wed Sep 04 2024 Miroslav Suchý <msuchy@redhat.com> - 6.1.4-3
 - convert license to SPDX
