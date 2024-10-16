@@ -1,0 +1,26 @@
+From 9f84a8ce25345bcf1fbca34ebac40488e9470b47 Mon Sep 17 00:00:00 2001
+From: Steve Cossette <farchord@gmail.com>
+Date: Tue, 15 Oct 2024 20:44:49 +0000
+Subject: [PATCH] Desktop File: "NoDisplay", being a boolean, should only be
+ "true" or "false", should not have a ";".
+
+---
+ klipper/org.kde.klipper.desktop | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/klipper/org.kde.klipper.desktop b/klipper/org.kde.klipper.desktop
+index 06d2d14b67..1c3701faa5 100644
+--- a/klipper/org.kde.klipper.desktop
++++ b/klipper/org.kde.klipper.desktop
+@@ -181,7 +181,7 @@ Terminal=false
+ # Tell AppStream generators not to merge info in this file so Discover and other
+ # software centers don't show two Klipper entries
+ X-AppStream-Ignore=true
+-NoDisplay=true;
++NoDisplay=true
+ Categories=Qt;KDE;Utility;X-KDE-Utilities-Desktop;
+ Comment=A cut & paste history utility
+ Comment[af]='n Knip & plak geskiedenis program
+-- 
+GitLab
+
