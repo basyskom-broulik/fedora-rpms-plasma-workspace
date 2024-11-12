@@ -70,8 +70,9 @@ BuildRequires:  pam-devel
 BuildRequires:  lm_sensors-devel
 BuildRequires:  pciutils-devel
 BuildRequires:  pipewire-devel
-BuildRequires:  unity-gtk3-module
-Requires:       unity-gtk3-module
+# Turn off until we have this in epel10
+#BuildRequires:  unity-gtk3-module
+#Requires:       unity-gtk3-module
 %ifnarch s390 s390x
 BuildRequires:  libraw1394-devel
 %endif
