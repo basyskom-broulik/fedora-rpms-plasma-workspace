@@ -57,6 +57,7 @@ BuildRequires:  libXcursor-devel
 BuildRequires:  libXtst-devel
 BuildRequires:  libXft-devel
 BuildRequires:  libxcb-devel
+BuildRequires:  xcb-util-cursor-devel
 BuildRequires:  xcb-util-keysyms-devel
 BuildRequires:  xcb-util-image-devel
 BuildRequires:  xcb-util-renderutil-devel
