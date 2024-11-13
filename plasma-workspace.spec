@@ -4,7 +4,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 6.1.90
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 # Automatically converted from old format: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT - review is highly recommended.
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
@@ -27,6 +27,8 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream patches
+# Drop xsetroot dependency, drop patch with 6.3.0
+Patch1:         https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/4700.patch
 
 ## upstreamable Patches
 
@@ -56,6 +58,7 @@ BuildRequires:  libXcursor-devel
 BuildRequires:  libXtst-devel
 BuildRequires:  libXft-devel
 BuildRequires:  libxcb-devel
+BuildRequires:  xcb-util-cursor-devel
 BuildRequires:  xcb-util-keysyms-devel
 BuildRequires:  xcb-util-image-devel
 BuildRequires:  xcb-util-renderutil-devel
@@ -235,10 +238,7 @@ Requires:       qt6-qttools
 # kconf_update
 Requires:       /usr/bin/qtpaths-qt6
 
-Requires:       iceauth xrdb xprop
-
-# Set XWayland cursor. Remove in 6.3.0: https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/4700
-Requires:       xsetroot
+Requires:       xrdb xprop
 
 Requires:       kde-settings-plasma
 
@@ -382,7 +382,6 @@ to use KWin for the Wayland compositor for the greeter.
 Summary:        Wayland support for Plasma
 Requires:       %{name} = %{version}-%{release}
 Requires:       kwin-wayland
-Requires:       kwayland-integration%{?_isa}
 Requires:       xorg-x11-server-Xwayland
 Requires:       qt6-qtwayland%{?_isa}
 # startplasmacompositor deps
@@ -715,6 +714,10 @@ fi
 
 
 %changelog
+* Wed Nov 13 2024 Troy Dawson <tdawson@redhat.com> - 6.1.90-3
+- Backport patch to drop xsetroot dependency
+- Drop unused iceauth dependency
+
 * Sun Sep 15 2024 Alessandro Astone <ales.astone@gmail.com> - 6.1.90-2
 - Add missing dependency on xsetroot.
   Fixes cursor in some XWayland apps.
