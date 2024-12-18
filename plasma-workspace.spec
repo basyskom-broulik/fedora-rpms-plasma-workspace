@@ -1,9 +1,10 @@
 # X11 session is not shipped anymore
 %bcond x11 0
+%bcond kf6_pim 1
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 6.2.3
+Version: 6.2.4
 Release: 1%{?dist}
 
 # Automatically converted from old format: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT - review is highly recommended.
@@ -79,7 +80,6 @@ BuildRequires:  libraw1394-devel
 %endif
 BuildRequires:  gpsd-devel
 BuildRequires:  libqalculate-devel
-%global kf6_pim 1
 BuildRequires:  libicu-devel
 
 BuildRequires:  qt6-qtbase-devel
@@ -622,7 +622,7 @@ fi
 %{_libdir}/libkmpris.so.*
 # multilib'able plugins
 %{_kf6_qtplugindir}/plasma/applets/
-%if 0%{?kf6_pim}
+%if %{with kf6_pim}
 %{_kf6_qtplugindir}/plasmacalendarplugins/
 %endif
 %dir %{_kf6_qtplugindir}/phonon_platform/
@@ -713,6 +713,13 @@ fi
 
 
 %changelog
+* Tue Nov 26 2024 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 6.2.4-1
+- 6.2.4
+
+* Wed Nov 13 2024 Neal Gompa <ngompa@fedoraproject.org> - 6.2.3-2
+- Backport patch to drop xsetroot dependency
+- Drop unused iceauth dependency
+
 * Tue Nov 05 2024 Steve Cossette <farchord@gmail.com> - 6.2.3-1
 - 6.2.3
 
