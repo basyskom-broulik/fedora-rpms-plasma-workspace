@@ -27,7 +27,7 @@
 
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
-Version: 5.27.11
+Version: 5.27.12
 Release: 1%{?dist}
 
 License: GPLv2+
@@ -800,6 +800,9 @@ fi
 
 
 %changelog
+* Thu Mar 06 2025 Troy Dawson <tdawson@redhat.com> - 5.27.12-1
+- Update to Plasma 5.27.12
+
 * Sat Mar 09 2024 Alessandro Astone <ales.astone@gmail.com> - 5.27.11-1
 - 5.27.11
 
