@@ -764,9 +764,6 @@ fi
 * Tue Nov 05 2024 Steve Cossette <farchord@gmail.com> - 6.2.3-1
 - 6.2.3
 
-* Wed Oct 30 2024 Jan Grulich <jgrulich@redhat.com> - 6.2.2-2
-- Rebuild (qt6)
-
 * Tue Oct 22 2024 Steve Cossette <farchord@gmail.com> - 6.2.2-1
 - 6.2.2
 
