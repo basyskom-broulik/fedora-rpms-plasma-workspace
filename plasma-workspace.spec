@@ -251,7 +251,7 @@ Requires:       ocean-sound-theme
 Requires:        polkit-kde
 
 # onscreen keyboard
-Requires:        (maliit-keyboard%{?_isa} or maliit-keyboard%{?_isa})
+Requires:        (plasma-keyboard%{?_isa} or maliit-keyboard%{?_isa})
 
 # lockscreen look-and-feel imports qml: QtQuick.VirtualKeyboard
 Requires:        qt6-qtvirtualkeyboard
