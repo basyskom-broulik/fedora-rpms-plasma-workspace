@@ -5,7 +5,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 6.4.5
-Release: 3%{?dist}
+Release: 4%{?dist}
 
 # Automatically converted from old format: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT - review is highly recommended.
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
@@ -36,6 +36,10 @@ Source41:       spice-vdagent.conf
 # applets/mediacontroller: Workaround for common crash in QQuickStackView
 # https://invent.kde.org/plasma/plasma-workspace/-/commit/30273fb2afcc6e304951c8895bb17d38255fed39
 Patch51:        30273fb2afcc6e304951c8895bb17d38255fed39.patch
+# Logout: don't mistakenly think the model includes ourselves
+# https://invent.kde.org/plasma/plasma-workspace/-/commit/f4aaf1de58b09778c3aa111fd3bdf3f32ab93659
+# Fixed in 6.5.0
+Patch52:        f4aaf1de58b09778c3aa111fd3bdf3f32ab93659.patch
 
 ## downstream Patches
 # default to enable open terminal action
@@ -696,6 +700,9 @@ fi
 
 
 %changelog
+* Tue Oct 21 2025 Steve Cossette <farchord@gmail.com> - 6.4.5-4
+- [PATCH] Logout: don't mistakenly think the model includes ourselves
+
 * Fri Sep 26 2025 Neal Gompa <ngompa@fedoraproject.org> - 6.4.5-3
 - Drop spice-vdagent snippet for F43+ / EL11+ (RHBZ#2399742)
 
